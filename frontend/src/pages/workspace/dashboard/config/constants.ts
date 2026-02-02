@@ -66,13 +66,14 @@ export const EMPTY_STATE = {
 
 export const BODY_METHODS: HttpMethod[] = ['POST', 'PUT', 'PATCH'];
 
-export type BodyType = 'none' | 'json' | 'form-urlencoded' | 'raw';
+export type BodyType = 'none' | 'json' | 'form-urlencoded' | 'raw' | 'binary';
 
 export const BODY_TYPES: { value: BodyType; label: string }[] = [
   { value: 'none', label: 'None' },
   { value: 'json', label: 'JSON' },
   { value: 'form-urlencoded', label: 'Form URL Encoded' },
   { value: 'raw', label: 'Raw Text' },
+  { value: 'binary', label: 'Binary / File' },
 ];
 
 export const BODY_TYPE_CONTENT_TYPE: Record<BodyType, string | null> = {
@@ -80,7 +81,10 @@ export const BODY_TYPE_CONTENT_TYPE: Record<BodyType, string | null> = {
   json: 'application/json',
   'form-urlencoded': 'application/x-www-form-urlencoded',
   raw: 'text/plain',
+  binary: 'application/octet-stream',
 };
+
+export type BodyInputMode = 'text' | 'file';
 
 export const ADD_ENDPOINT_FORM = {
   defaults: {
@@ -89,6 +93,7 @@ export const ADD_ENDPOINT_FORM = {
     method: 'GET' as HttpMethod,
     interval: 30,
     bodyType: 'none' as BodyType,
+    bodyInputMode: 'text' as BodyInputMode,
     body: '',
     headers: '',
   },
