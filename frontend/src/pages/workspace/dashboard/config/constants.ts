@@ -1,20 +1,6 @@
-// features/dashboard/constants.ts
+import { HttpMethod } from '@/utils/types';
+import { IconActivityHeartbeat, IconCheck, IconX, IconClock, IconPlug, IconLink, IconDatabaseOff, } from '@tabler/icons-react';
 
-import {
-  IconActivityHeartbeat,
-  IconCheck,
-  IconX,
-  IconClock,
-  IconPlug,
-  IconLink,
-  IconDatabaseOff,
-} from '@tabler/icons-react';
-
-import { HttpMethod } from './types';
-
-/* ----------------------------------
-   HTTP METHODS
------------------------------------ */
 
 export const HTTP_METHODS: HttpMethod[] = [
   'GET',
@@ -24,20 +10,12 @@ export const HTTP_METHODS: HttpMethod[] = [
   'PATCH',
 ];
 
-/* ----------------------------------
-   RESPONSE TIME COLORS
------------------------------------ */
-
 export const RESPONSE_TIME_THRESHOLDS = [
   { max: 200, color: 'green' },
   { max: 500, color: 'yellow' },
   { max: 1000, color: 'orange' },
   { max: Infinity, color: 'red' },
 ] as const;
-
-/* ----------------------------------
-   STATUS BADGE CONFIG
------------------------------------ */
 
 export const STATUS_BADGE_CONFIG = {
   UP: {
@@ -51,10 +29,6 @@ export const STATUS_BADGE_CONFIG = {
     icon: IconX,
   },
 } as const;
-
-/* ----------------------------------
-   DASHBOARD STAT CARDS
------------------------------------ */
 
 export const DASHBOARD_STATS_CARDS = [
   {
@@ -83,10 +57,6 @@ export const DASHBOARD_STATS_CARDS = [
   },
 ] as const;
 
-/* ----------------------------------
-   EMPTY STATES
------------------------------------ */
-
 export const EMPTY_STATE = {
   title: 'No endpoints yet',
   description:
@@ -94,9 +64,23 @@ export const EMPTY_STATE = {
   icon: IconDatabaseOff,
 };
 
-/* ----------------------------------
-   FORM CONFIG
------------------------------------ */
+export const BODY_METHODS: HttpMethod[] = ['POST', 'PUT', 'PATCH'];
+
+export type BodyType = 'none' | 'json' | 'form-urlencoded' | 'raw';
+
+export const BODY_TYPES: { value: BodyType; label: string }[] = [
+  { value: 'none', label: 'None' },
+  { value: 'json', label: 'JSON' },
+  { value: 'form-urlencoded', label: 'Form URL Encoded' },
+  { value: 'raw', label: 'Raw Text' },
+];
+
+export const BODY_TYPE_CONTENT_TYPE: Record<BodyType, string | null> = {
+  none: null,
+  json: 'application/json',
+  'form-urlencoded': 'application/x-www-form-urlencoded',
+  raw: 'text/plain',
+};
 
 export const ADD_ENDPOINT_FORM = {
   defaults: {
@@ -104,16 +88,15 @@ export const ADD_ENDPOINT_FORM = {
     url: '',
     method: 'GET' as HttpMethod,
     interval: 30,
+    bodyType: 'none' as BodyType,
+    body: '',
+    headers: '',
   },
   interval: {
     min: 10,
     max: 3600,
   },
 };
-
-/* ----------------------------------
-   FIELD ICONS
------------------------------------ */
 
 export const FIELD_ICONS = {
   name: IconPlug,

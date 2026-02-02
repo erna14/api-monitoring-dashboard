@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Stack } from '@mantine/core';
 import { useEndpoints, useEndpointMutations, useWebSocket, useEndpointStats } from './hooks';
 import { StatsSection, EndpointsTable, AddEndpointDrawer } from './components';
-import { HttpMethod } from './types';
+import { HttpMethod } from '@/utils/types';
 
 export const DashboardPage = () => {
   const [drawerOpened, setDrawerOpened] = useState(false);

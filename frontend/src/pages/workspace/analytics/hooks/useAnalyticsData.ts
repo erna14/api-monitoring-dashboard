@@ -1,5 +1,5 @@
+import { Endpoint, StatusUpdate } from '@/utils/types';
 import { useMemo } from 'react';
-import { Endpoint, StatusUpdate } from '@/pages/workspace/dashboard/types';
 
 interface ResponseTimeDataPoint {
   time: string;

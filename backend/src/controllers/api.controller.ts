@@ -3,6 +3,8 @@ import { v4 as uuidv4 } from "uuid";
 import { AuthRequest } from "../middlewares/auth.middleware";
 import { startMonitoring, stopMonitoring, addEndpoint, removeEndpoint } from "../services/monitor.service";
 
+export type BodyType = "none" | "json" | "form-urlencoded" | "raw";
+
 export interface ApiEndpoint {
   id: string;
   name: string;
@@ -10,6 +12,9 @@ export interface ApiEndpoint {
   method: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
   userId: string;
   interval?: number; // in seconds
+  bodyType?: BodyType | null; // type of request body
+  body?: string | null; // request body content
+  headers?: Record<string, string> | null; // custom request headers
   createdAt: Date;
 }
 
@@ -42,7 +47,7 @@ export const createEndpoint = async (req: Request, res: Response) => {
       return res.status(401).json({ message: "Unauthorized" });
     }
 
-    const { name, url, method = "GET", interval = 30 } = req.body;
+    const { name, url, method = "GET", interval = 30, bodyType, body, headers } = req.body;
 
     if (!name || !url) {
       return res.status(400).json({ message: "Name and URL are required" });
@@ -55,13 +60,27 @@ export const createEndpoint = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "Invalid URL format" });
     }
 
+    const methodUpper = method.toUpperCase() as ApiEndpoint["method"];
+    
+    // Validate body is valid JSON when bodyType is json
+    if (bodyType === "json" && body != null && body !== "") {
+      try {
+        JSON.parse(body);
+      } catch {
+        return res.status(400).json({ message: "Body must be valid JSON" });
+      }
+    }
+
     const newEndpoint: ApiEndpoint = {
       id: uuidv4(),
       name,
       url,
-      method: method.toUpperCase() as ApiEndpoint["method"],
+      method: methodUpper,
       userId,
       interval: interval * 1000, // Convert to milliseconds
+      bodyType: bodyType || null,
+      body: body || null,
+      headers: headers && typeof headers === "object" && Object.keys(headers).length > 0 ? headers : null,
       createdAt: new Date(),
     };
 

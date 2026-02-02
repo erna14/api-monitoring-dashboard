@@ -32,21 +32,53 @@ export const emitApiStatus = (data: ApiStatus, userId?: string) => {
   }
 };
 
+const BODY_TYPE_CONTENT_TYPE: Record<string, string> = {
+  json: "application/json",
+  "form-urlencoded": "application/x-www-form-urlencoded",
+  raw: "text/plain",
+};
+
 export const checkApiHealth = async (endpoint: ApiEndpoint) => {
   const startTime = Date.now();
   console.log(`[Monitor] Checking ${endpoint.name} (${endpoint.url})...`);
+
+  const defaultHeaders: Record<string, string> = {
+    "User-Agent": "API-Monitor/1.0",
+  };
+
+  const headers = {
+    ...defaultHeaders,
+    ...(endpoint.headers || {}),
+  };
+
+  const hasBody = ["POST", "PUT", "PATCH"].includes(endpoint.method) && 
+                  endpoint.bodyType && 
+                  endpoint.bodyType !== "none" && 
+                  endpoint.body;
   
+  // Set Content-Type based on bodyType if not already set in custom headers
+  if (hasBody && endpoint.bodyType && !headers["Content-Type"]) {
+    const contentType = BODY_TYPE_CONTENT_TYPE[endpoint.bodyType];
+    if (contentType) {
+      headers["Content-Type"] = contentType;
+    }
+  }
+
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
 
-    const response = await fetch(endpoint.url, {
+    const fetchOptions: RequestInit = {
       method: endpoint.method,
       signal: controller.signal,
-      headers: {
-        "User-Agent": "API-Monitor/1.0",
-      },
-    });
+      headers,
+    };
+
+    if (hasBody) {
+      fetchOptions.body = endpoint.body!;
+    }
+
+    const response = await fetch(endpoint.url, fetchOptions);
 
     clearTimeout(timeoutId);
     const responseTime = Date.now() - startTime;

@@ -1,7 +1,7 @@
 import { Card, Group, Text, Button, ActionIcon, Tooltip, Table, Center, Stack, ThemeIcon, Skeleton, Loader } from '@mantine/core';
 import { IconRefresh, IconPlus, IconDatabaseOff } from '@tabler/icons-react';
-import { Endpoint, StatusUpdate } from '@/pages/workspace/dashboard/types';
 import { EndpointTableRow } from './EndpointTableRow';
+import { Endpoint, StatusUpdate } from '@/utils/types';
 
 interface EndpointsTableProps {
   endpoints: Endpoint[];

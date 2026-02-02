@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { notifications } from '@mantine/notifications';
 import { io, Socket } from 'socket.io-client';
-import { Endpoint, StatusUpdate } from '@/pages/workspace/dashboard/types';
+import { Endpoint, StatusUpdate } from '@/utils/types';
 
 export const useWebSocket = () => {
   const [socketConnected, setSocketConnected] = useState(false);

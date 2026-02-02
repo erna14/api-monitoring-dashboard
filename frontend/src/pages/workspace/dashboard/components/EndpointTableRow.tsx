@@ -1,8 +1,8 @@
 import { Table, Text, Badge, Group, Progress, Tooltip, RingProgress, ActionIcon } from '@mantine/core';
 import { IconClock, IconTrash } from '@tabler/icons-react';
-import { Endpoint, StatusUpdate } from '@/pages/workspace/dashboard/types';
-import { getResponseTimeColor, getUptimePercentage, getStatusCodeColor } from '@/pages/workspace/dashboard/utils';
+import { getResponseTimeColor, getUptimePercentage, getStatusCodeColor } from '../config/utils';
 import { getStatusBadge } from './StatusBadge';
+import { Endpoint, StatusUpdate } from '@/utils/types';
 
 interface EndpointTableRowProps {
   endpoint: Endpoint;

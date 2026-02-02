@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiService } from '@/services/api';
-import { Endpoint } from '@/pages/workspace/dashboard/types';
+import { Endpoint } from '@/utils/types';
 
 export const useEndpoints = () => {
   const query = useQuery<Endpoint[]>({

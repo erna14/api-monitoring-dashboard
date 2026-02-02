@@ -78,6 +78,9 @@ class ApiService {
     url: string;
     method: string;
     interval: number;
+    bodyType?: string;
+    body?: string;
+    headers?: Record<string, string>;
   }) {
     console.log('API Service: Creating endpoint with data:', data);
     try {

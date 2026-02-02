@@ -1,11 +1,16 @@
 export type EndpointStatus = 'UP' | 'DOWN';
 
+export type BodyType = 'none' | 'json' | 'form-urlencoded' | 'raw';
+
 export interface Endpoint {
   id: string;
   name: string;
   url: string;
   method: HttpMethod;
   interval: number;
+  bodyType?: BodyType | null;
+  body?: string | null;
+  headers?: Record<string, string> | null;
 
   status?: EndpointStatus;
   responseTime?: number;

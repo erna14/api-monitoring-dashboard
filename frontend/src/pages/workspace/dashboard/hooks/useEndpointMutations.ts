@@ -1,13 +1,18 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { notifications } from '@mantine/notifications';
 import { apiService } from '@/services/api';
-import { HttpMethod } from '@/pages/workspace/dashboard/types';
+import { HttpMethod } from '@/utils/types';
+
+import { BodyType } from '@/utils/types';
 
 interface CreateEndpointData {
   name: string;
   url: string;
   method: HttpMethod;
   interval: number;
+  bodyType?: BodyType;
+  body?: string;
+  headers?: Record<string, string>;
 }
 
 export const useEndpointMutations = (onCreateSuccess?: () => void) => {

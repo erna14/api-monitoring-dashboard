@@ -1,6 +1,6 @@
+import { Endpoint } from '@/utils/types';
 import { Badge } from '@mantine/core';
 import { IconCheck, IconX } from '@tabler/icons-react';
-import { Endpoint } from '@/pages/workspace/dashboard/types';
 
 export const getStatusBadge = (endpoint: Endpoint) => {
   if (!endpoint.status) {

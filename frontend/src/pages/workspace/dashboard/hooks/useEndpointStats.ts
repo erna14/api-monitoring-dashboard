@@ -1,6 +1,5 @@
+import { DashboardStats, Endpoint } from '@/utils/types';
 import { useMemo } from 'react';
-import { Endpoint } from '@/pages/workspace/dashboard/types';
-import { DashboardStats } from '@/pages/workspace/dashboard/types';
 
 export const useEndpointStats = (endpoints: Endpoint[]) => {
   return useMemo(() => {

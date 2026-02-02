@@ -1,8 +1,8 @@
 import { Grid, Card, Skeleton, Text, Flex, ThemeIcon, Group } from '@mantine/core';
 import { IconDatabaseOff } from '@tabler/icons-react';
-import { DashboardStats } from '@/pages/workspace/dashboard/types';
-import { DASHBOARD_STATS_CARDS } from '@/pages/workspace/dashboard/constants';
+import { DASHBOARD_STATS_CARDS } from '../config/constants';
 import StatsCard from './StatsCard';
+import { DashboardStats } from '@/utils/types';
 
 interface StatsSectionProps {
   isLoading: boolean;

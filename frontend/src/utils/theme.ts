@@ -1,6 +1,5 @@
 import { createTheme, MantineTheme } from '@mantine/core';
 
-
 export const theme = createTheme({
   primaryColor: 'brand',
 
